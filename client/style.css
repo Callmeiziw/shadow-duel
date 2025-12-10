@@ -1,0 +1,236 @@
+:root {
+    --bg-color: #1a1a2e;
+    --text-color: #e94560;
+    --accent-color: #16213e;
+    --p1-color: #0f3460;
+    --p2-color: #e94560;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: white;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 4rem;
+    color: var(--text-color);
+    text-shadow: 0 0 10px var(--text-color);
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    background: transparent;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: var(--text-color);
+    color: white;
+    box-shadow: 0 0 20px var(--text-color);
+}
+
+/* Game Screen */
+#game-screen {
+    background: #111;
+    z-index: 1;
+}
+
+canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    border: 2px solid #333;
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 50px;
+    pointer-events: none;
+}
+
+.player-stats {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.hp-bar {
+    width: 200px;
+    height: 20px;
+    background: #333;
+    border: 1px solid #555;
+}
+
+.hp-fill {
+    width: 100%;
+    height: 100%;
+    background: #0f0;
+    transition: width 0.2s;
+}
+
+#p2-hp {
+    background: #f00;
+}
+
+.score {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+#timer {
+    font-size: 2rem;
+}
+
+#game-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: white;
+    text-shadow: 0 0 10px black;
+    pointer-events: none;
+}
+
+/* Login Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    font-size: 1.2rem;
+    background: transparent;
+    border: 2px solid var(--text-color);
+    color: white;
+    text-align: center;
+}
+
+.color-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+input[type="color"] {
+    width: 50px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* Shield Bar */
+.hp-bar {
+    position: relative;
+    width: 200px;
+    height: 20px;
+    background: #333;
+    border: 1px solid #555;
+    display: flex;
+    flex-direction: column;
+}
+
+.hp-fill {
+    height: 100%;
+    background: #0f0;
+    transition: width 0.2s;
+}
+
+.shield-fill {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    height: 8px;
+    width: 0%;
+    /* Default 0 */
+    background: #00bfff;
+    transition: width 0.2s;
+    border: 1px solid #0099cc;
+}
+
+#p2-hp {
+    background: #f00;
+}
+
+/* Inventory */
+#inventory {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.slot {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #555;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: #888;
+    position: relative;
+}
+
+.slot.active {
+    border-color: var(--text-color);
+    box-shadow: 0 0 10px var(--text-color);
+}
+
+.slot img {
+    max-width: 80%;
+    max-height: 80%;
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Duel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <h1>SHADOW DUEL</h1>
+            <p>Anticipate the ghost. Strike the real target.</p>
+            <div class="login-form">
+                <input type="text" id="nickname" placeholder="Enter Nickname" maxlength="12" value="Player">
+                <div class="color-picker">
+                    <label>Choose Color:</label>
+                    <input type="color" id="color" value="#0f3460">
+                </div>
+                <button id="play-btn">FIND MATCH</button>
+            </div>
+        </div>
+
+        <!-- Waiting Screen -->
+        <div id="waiting-screen" class="screen hidden">
+            <h2>Searching for opponent...</h2>
+            <div class="loader"></div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div id="ui-overlay">
+                <div class="player-stats" id="p1-stats">
+                    <div class="hp-bar">
+                        <div class="shield-fill" id="p1-shield"></div>
+                        <div class="hp-fill" id="p1-hp"></div>
+                    </div>
+                    <div class="score" id="p1-score">0</div>
+                </div>
+                <div id="timer">03:00</div>
+                <div class="player-stats" id="p2-stats">
+                    <div class="score" id="p2-score">0</div>
+                    <div class="hp-bar">
+                        <div class="shield-fill" id="p2-shield"></div>
+                        <div class="hp-fill" id="p2-hp"></div>
+                    </div>
+                </div>
+                <div id="inventory">
+                    <div class="slot" id="slot-1">1</div>
+                    <div class="slot" id="slot-2">2</div>
+                    <div class="slot" id="slot-3">3</div>
+                </div>
+            </div>
+            <canvas id="game-canvas"></canvas>
+            <div id="game-message" class="hidden"></div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="end-screen" class="screen hidden">
+            <h2 id="end-title">GAME OVER</h2>
+            <p id="end-scores"></p>
+            <button id="replay-btn">PLAY AGAIN</button>
+        </div>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
